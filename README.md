@@ -2,9 +2,9 @@
 
 > **Status: working project, not peer reviewed.** Results are preliminary and are not summarised here; see the manuscripts in the repository.
 
-Health Economics course project (UEH) on the effect of health insurance participation on household out-of-pocket health expenditure in Vietnam. Contents: Stata do-files and logs (VHLSS and TVSEP workflows), two LaTeX manuscript versions, and group presentation slides.
+Group course project (Health Economics, UEH; four authors) on the effect of health insurance participation on household out-of-pocket health expenditure in Vietnam. Contents: Stata do-files and logs (VHLSS and TVSEP workflows), two LaTeX manuscript versions, and group presentation slides.
 
-**Author:** Truong Nhat Duy (Truong Nhat Duy), University of Economics Ho Chi Minh City (UEH).
+**Authors:** a group of four UEH students, including Trương Nhật Duy (Truong Nhat Duy). The full author list is on the title page of the LaTeX manuscripts.
 
 **Period:** Dec 2025 - Mar 2026 (Health Economics course, UEH). Dates are taken from file timestamps.
 
