@@ -1,6 +1,7 @@
 # Health Insurance and Out-of-Pocket Health Spending in Vietnam
 
 > **Status: Working project, not peer reviewed.**  
+> **Interactive Research Paper (Online):** [Read Full Paper Website](https://truong-nhat-duy.github.io/health-insurance-out-of-pocket-spending-vietnam/)  
 > **Manuscript Source:** [View Full LaTeX Manuscript (`latex_manuscript/main.tex`)](./latex_manuscript/main.tex)  
 > Results are preliminary and subject to revision. Full mathematical derivations, regression tables, and diagnostic checks are documented in the LaTeX sources inside this repository.
 
@@ -16,7 +17,10 @@ Despite achieving near-universal SHI coverage exceeding 92%–97% of households,
 
 - **Author:** Trương Nhật Duy (Truong Nhat Duy), School of Economics, Law and Government (CELG), University of Economics Ho Chi Minh City (UEH).
 - **Period:** Dec 2025 – Mar 2026 (Health Economics, UEH; dates taken from file timestamps).
-- **Repository Link:** `https://github.com/truong-nhat-duy/health-insurance-out-of-pocket-spending-vietnam`
+<<<<<<< Updated upstream
+- **Repository Link:** `https://truong-nhat-duy.github.io/health-insurance-out-of-pocket-spending-vietnam/`
+=======
+>>>>>>> Stashed changes
 
 ---
 
@@ -24,8 +28,13 @@ Despite achieving near-universal SHI coverage exceeding 92%–97% of households,
 
 ### Key Research Takeaways
 1. **Insurance Expands Routine Healthcare Utilization Rather Than Reducing Mean OOP:** Causal estimates show that SHI increases conditional mean OOP expenditure (`ATE = +0.513***` in PSM; `HI = +1.256***` in weighted IV-2SLS). Decomposing expenditures reveals that this positive effect is driven primarily by **outpatient care** (`+0.292*`), reflecting unlocked pent-up healthcare demand (ex-post moral hazard) and supplier-induced demand (SID) under Vietnam's Fee-for-Service payment structure.
+<<<<<<< Updated upstream
 2. **Referral Co-Payment Rules Act as a Deterrent Against Rural Bypassing:** For rural households, holding health insurance significantly offsets total OOP spending (`HI × Rural = -0.967***`) and sharply penalizes unnecessary bypassing for mild outpatient conditions (`HI × Rural × Bypassed = -2.971*`). Differential co-payment schedules under referral regulations effectively discourage rural patients from bypassing primary care for routine visits.
 3. **Bypassing Primary Care Triggers Severe Catastrophic Tail Risk ($Q_{90}$):** Quantile regressions across the expenditure distribution demonstrate stark heterogeneity. At the 90th percentile ($Q_{90}$), bypassing primary care to seek treatment at higher-level hospitals escalates OOP costs dramatically (`Bypassed = +2.039***`). While SHI functions as a partial financial shock absorber at the upper tail (`HI × Bypassed = -0.605***`), insured households who bypass primary care remain exposed to substantial residual catastrophic expenditure.
+=======
+2. **Referral Co-Payment Rules Act as a Deterrent Against Rural Bypassing:** For rural households, holding health insurance significantly offsets total OOP spending (`HI × Rural = -0.967***`) and sharply penalizes unnecessary bypassing for mild outpatient conditions (`HI × Rural × Bypassed = -2.971*`).
+3. **Bypassing Primary Care Triggers Severe Catastrophic Tail Risk ($Q_{90}$):** At the 90th percentile ($Q_{90}$), bypassing primary care to seek treatment at higher-level hospitals escalates OOP costs dramatically (`Bypassed = +2.039***`). While SHI acts as a partial financial shock absorber at the upper tail (`HI × Bypassed = -0.605***`), insured households who bypass primary care remain exposed to substantial residual catastrophic expenditure.
+>>>>>>> Stashed changes
 4. **Provider Payment & Gatekeeping Institutions Explain the Vietnam–Thailand Divergence:** Cross-country longitudinal comparisons (2007–2024) show that Thailand's UCS (capitation-based financing paired with mandatory primary care gatekeeping) increases primary care utilization at the conditional mean (`HI × Thailand = +0.554***`) while suppressing catastrophic upper-tail OOP spending at $Q_{90}$ (`HI × Thailand = -0.690***`) far more effectively than Vietnam's open-ended FFS model, particularly following Vietnam's 2016 referral liberalization (*thông tuyến*).
 5. **Policy Implications:** Expanding nominal SHI coverage alone cannot eliminate catastrophic health spending in Vietnam. Sustainable financial protection requires transitioning provider payment mechanisms away from open-ended Fee-for-Service toward **capitation** and **Diagnosis-Related Groups (DRGs)**, strengthening grassroots primary care capacity at commune health stations, and recalibrating referral policies (*thông tuyến*) to curb unnecessary hospital bypassing.
 
@@ -41,6 +50,7 @@ Despite achieving near-universal SHI coverage exceeding 92%–97% of households,
 | **Cross-Country Institutional Divergence** | TVSEP 2007–2024 — TWFE vs. SQREG ($Q_{90}$) | `HI × Thailand` at Mean vs. $Q_{90}$ | `+0.554***` vs. `-0.690***` | Thailand's UCS improves primary care access at the conditional mean (`+0.554`) while suppressing catastrophic upper-tail OOP risk (`-0.690`) far better than Vietnam's FFS. |
 
 *Notes: Standard errors in parentheses. `* p < 0.10`, `** p < 0.05`, `*** p < 0.01`. Unweighted diagnostic `ivreg2` specifications yield `HI × Rural = -1.147***`.*
+<<<<<<< Updated upstream
 
 ---
 
@@ -99,3 +109,5 @@ Despite achieving near-universal SHI coverage exceeding 92%–97% of households,
   ssc install ivhettest, replace
   ssc install reghdfe, replace
   ssc install ftools, replace
+=======
+>>>>>>> Stashed changes
