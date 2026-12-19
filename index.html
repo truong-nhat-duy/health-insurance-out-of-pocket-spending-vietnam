@@ -1,7 +1,1216 @@
-Set-Location "D:\GitHub_Workspace\health-insurance-out-of-pocket-spending-vietnam"
-$Utf8NoBom = New-Object System.Text.UTF8Encoding $false
-[System.IO.File]::WriteAllText("$PWD\index.html", (Get-Clipboard -Raw), $Utf8NoBom)
-Start-Process "$PWD\index.html"
-git add index.html
-git commit -m "Publish full research paper as interactive HTML website"
-git push origin main
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tác động của Bảo hiểm Y tế đến Chi tiêu Y tế từ Tiền túi | Trương Nhật Duy (UEH)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --ueh-blue: #00467f;
+      --ueh-blue-light: #e8f1f8;
+      --ueh-accent: #d97706;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      line-height: 1.72;
+      font-size: 16px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--ueh-blue);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .topbar-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      transition: all 0.2s;
+    }
+    .btn:hover { background: rgba(255,255,255,0.24); }
+    .btn-accent {
+      background: var(--ueh-accent);
+      border-color: var(--ueh-accent);
+      color: #fff;
+    }
+    .btn-accent:hover { background: #b45309; }
+
+    /* Layout */
+    .layout {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 2rem;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 4.5rem;
+      height: calc(100vh - 5.5rem);
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .sidebar h3 {
+      margin: 0 0 0.75rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ueh-blue);
+      border-bottom: 2px solid var(--ueh-blue-light);
+      padding-bottom: 0.5rem;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.86rem;
+    }
+    .toc-list li { margin-bottom: 0.35rem; }
+    .toc-list a {
+      display: block;
+      padding: 0.28rem 0.5rem;
+      border-radius: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .toc-list a:hover, .toc-list a.active {
+      background: var(--ueh-blue-light);
+      color: var(--ueh-blue);
+      font-weight: 600;
+    }
+    .toc-sub {
+      list-style: none;
+      padding-left: 1rem;
+      margin-top: 0.2rem;
+      font-size: 0.81rem;
+    }
+
+    /* Main Content */
+    .paper-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 3rem 3.5rem;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      min-width: 0;
+    }
+
+    /* Title Page Block */
+    .title-header {
+      text-align: center;
+      border-bottom: 2px solid var(--ueh-blue);
+      padding-bottom: 2.25rem;
+      margin-bottom: 2.5rem;
+    }
+    .uni-header {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .uni-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ueh-blue);
+      margin: 0.2rem 0;
+    }
+    .school-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 1.25rem;
+    }
+    .ueh-logo {
+      max-height: 82px;
+      margin: 0.5rem auto 1rem;
+      display: block;
+    }
+    .badge-program {
+      display: inline-block;
+      background: var(--ueh-blue-light);
+      color: var(--ueh-blue);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+    .paper-title {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.75rem;
+      line-height: 1.38;
+      color: #0f172a;
+      margin: 0.75rem auto 1.25rem;
+      max-width: 850px;
+    }
+    .author-card {
+      display: inline-grid;
+      grid-template-columns: auto auto;
+      gap: 0.35rem 1.25rem;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      margin-top: 0.5rem;
+    }
+    .author-card strong { color: var(--ueh-blue); }
+
+    /* Typography & Sections */
+    h1, h2, h3, h4 {
+      color: #0f172a;
+      scroll-margin-top: 5rem;
+    }
+    h2 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.42rem;
+      color: var(--ueh-blue);
+      border-bottom: 1.5px solid var(--border-color);
+      padding-bottom: 0.45rem;
+      margin-top: 2.75rem;
+      margin-bottom: 1.15rem;
+    }
+    h3 {
+      font-size: 1.15rem;
+      margin-top: 1.85rem;
+      margin-bottom: 0.75rem;
+      color: #1e293b;
+    }
+    h4 {
+      font-size: 1.02rem;
+      font-style: italic;
+      color: #334155;
+      margin-top: 1.4rem;
+    }
+    p { margin: 0 0 1rem; text-align: justify; }
+
+    /* Abstract Box */
+    .abstract-box {
+      background: linear-gradient(to right, #f0f7ff, #f8fafc);
+      border-left: 4px solid var(--ueh-blue);
+      padding: 1.5rem 1.75rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.5rem 0 2rem;
+    }
+    .abstract-box h2 {
+      margin-top: 0;
+      border-bottom: none;
+      padding-bottom: 0;
+      font-size: 1.25rem;
+    }
+    .keywords {
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    /* Equations */
+    .eq-block {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.85rem 1.25rem;
+      margin: 1.15rem 0;
+      overflow-x: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .eq-math { flex: 1; text-align: center; }
+    .eq-num { color: var(--text-muted); font-weight: 600; font-size: 0.9rem; }
+
+    /* Tables */
+    .table-wrapper {
+      margin: 1.75rem 0;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+    }
+    .table-caption {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ueh-blue);
+      padding: 0.85rem 1rem 0.5rem;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-color);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    tr:hover td { background: #f8fafc; }
+    .num { text-align: center; font-variant-numeric: tabular-nums; }
+    .table-group td {
+      background: #eff6ff;
+      font-weight: 700;
+      color: var(--ueh-blue);
+    }
+    .table-note {
+      padding: 0.65rem 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Figures */
+    figure {
+      margin: 2rem 0;
+      padding: 1rem;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      max-height: 480px;
+      height: auto;
+      border-radius: 6px;
+      cursor: zoom-in;
+      transition: transform 0.2s;
+    }
+    figure img:hover { transform: scale(1.01); }
+    figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Callouts */
+    .callout {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.25rem 0;
+      font-size: 0.95rem;
+    }
+
+    /* References */
+    .ref-list {
+      padding-left: 1.5rem;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+    .ref-list li {
+      margin-bottom: 0.65rem;
+      text-indent: -1.5rem;
+      padding-left: 1.5rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      cursor: zoom-out;
+    }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 92vh;
+      border-radius: 8px;
+      background: #fff;
+      padding: 0.5rem;
+    }
+
+    /* Responsive & Print */
+    @media (max-width: 992px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; }
+      .paper-container { padding: 1.75rem 1.25rem; }
+    }
+    @media print {
+      .topbar, .sidebar { display: none !important; }
+      .layout { display: block; padding: 0; }
+      .paper-container { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span>UEH — Kinh tế Sức khỏe (2026)</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn" href="https://github.com/truong-nhat-duy/health-insurance-out-of-pocket-spending-vietnam" target="_blank" rel="noopener">GitHub Repo</a>
+      <a class="btn" href="https://github.com/truong-nhat-duy/health-insurance-out-of-pocket-spending-vietnam/blob/main/latex_manuscript/main.tex" target="_blank" rel="noopener">Mã nguồn LaTeX</a>
+      <button class="btn btn-accent" onclick="window.print()">In / Xuất PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Sticky Sidebar TOC -->
+    <aside class="sidebar">
+      <h3>Mục lục bài nghiên cứu</h3>
+      <ul class="toc-list">
+        <li><a href="#abbreviations">Danh mục từ viết tắt</a></li>
+        <li><a href="#abstract">Tóm tắt nghiên cứu</a></li>
+        <li>
+          <a href="#sec-1">1. Giới thiệu</a>
+          <ul class="toc-sub">
+            <li><a href="#sec-1-1">1.1 Vấn đề nghiên cứu</a></li>
+            <li><a href="#sec-1-2">1.2 Mục tiêu & Đóng góp</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#sec-2">2. Cơ sở lý thuyết & Tổng quan</a>
+          <ul class="toc-sub">
+            <li><a href="#sec-2-1">2.1 Đồng chi trả & Rủi ro đạo đức</a></li>
+            <li><a href="#sec-2-2">2.2 Giá thời gian & Không gian</a></li>
+            <li><a href="#sec-2-3">2.3 Hành vi vượt tuyến</a></li>
+            <li><a href="#sec-2-4">2.4 Tổng quan nghiên cứu</a></li>
+            <li><a href="#sec-2-5">2.5 Khoảng trống học thuật</a></li>
+            <li><a href="#sec-2-6">2.6 So sánh thể chế Thái Lan</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#sec-3">3. Phương pháp nghiên cứu</a>
+          <ul class="toc-sub">
+            <li><a href="#sec-3-1">3.1 Chiến lược ước lượng</a></li>
+            <li><a href="#sec-3-2">3.2 Dữ liệu và Biến số</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#sec-4">4. Kết quả và thảo luận</a>
+          <ul class="toc-sub">
+            <li><a href="#sec-4-1">4.1 Thống kê mô tả</a></li>
+            <li><a href="#sec-4-2">4.2 Hiệu ứng kép (IV-2SLS)</a></li>
+            <li><a href="#sec-4-3">4.3 Phân phối thảm họa (SQREG)</a></li>
+            <li><a href="#sec-4-4">4.4 So sánh Thái Lan (TVSEP)</a></li>
+            <li><a href="#sec-4-5">4.5 Kiểm định tính vững</a></li>
+            <li><a href="#sec-4-6">4.6 Tổng hợp kết quả</a></li>
+          </ul>
+        </li>
+        <li><a href="#sec-5">5. Kết luận & Hàm ý chính sách</a></li>
+        <li><a href="#sec-6">6. Giới hạn & Hướng phát triển</a></li>
+        <li>
+          <a href="#appendix">Phụ lục số liệu & Kiểm định</a>
+          <ul class="toc-sub">
+            <li><a href="#app-a1">Phụ lục A.1: VHLSS 2024</a></li>
+            <li><a href="#app-a2">Phụ lục A.2: TVSEP 2007–2024</a></li>
+          </ul>
+        </li>
+        <li><a href="#references">Tài liệu tham khảo</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Academic Article -->
+    <main class="paper-container">
+
+      <!-- Title Page -->
+      <section class="title-header">
+        <div class="uni-header">BỘ GIÁO DỤC VÀ ĐÀO TẠO</div>
+        <div class="uni-name">ĐẠI HỌC KINH TẾ THÀNH PHỐ HỒ CHÍ MINH</div>
+        <div class="school-name">TRƯỜNG KINH TẾ, LUẬT VÀ QUẢN LÝ NHÀ NƯỚC</div>
+        <img class="ueh-logo" src="latex_manuscript/figures/logoueh.png" alt="Logo Đại học Kinh tế TP.HCM (UEH)" onerror="this.style.display='none'">
+        <div class="badge-program">CHƯƠNG TRÌNH CAO HỌC — BÀI NGHIÊN CỨU CÁ NHÂN</div>
+        <h1 class="paper-title">TÁC ĐỘNG CỦA BẢO HIỂM Y TẾ ĐẾN CHI TIÊU Y TẾ TỪ TIỀN TÚI: BẰNG CHỨNG THỰC NGHIỆM TẠI VIỆT NAM VÀ SO SÁNH VỚI THÁI LAN</h1>
+        <div class="author-card">
+          <strong>Học viên thực hiện:</strong> <span>Trương Nhật Duy</span>
+          <strong>Chuyên ngành:</strong> <span>Kinh tế Phát triển</span>
+          <strong>Học phần:</strong> <span>Kinh tế sức khỏe (Niên khóa 2025–2026)</span>
+          <strong>Địa điểm & Năm:</strong> <span>Thành phố Hồ Chí Minh, năm 2026</span>
+        </div>
+      </section>
+
+      <!-- Abbreviations -->
+      <section id="abbreviations">
+        <h2>Danh mục các từ viết tắt</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 180px;">Từ viết tắt</th>
+                <th>Ý nghĩa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="table-group"><td colspan="2">Thuật ngữ chung &amp; Tổ chức</td></tr>
+              <tr><td><strong>BHYT</strong></td><td>Bảo hiểm y tế</td></tr>
+              <tr><td><strong>OOP</strong></td><td>Chi tiêu y tế từ tiền túi (<em>Out-of-pocket expenditure</em>)</td></tr>
+              <tr><td><strong>UHC</strong></td><td>Bao phủ y tế phổ quát (<em>Universal Health Coverage</em>)</td></tr>
+              <tr><td><strong>VHLSS</strong></td><td>Khảo sát mức sống dân cư Việt Nam (<em>Vietnam Household Living Standard Survey</em>)</td></tr>
+              <tr><td><strong>TVSEP</strong></td><td>Dữ liệu mảng kinh tế - xã hội Thái Lan - Việt Nam (<em>Thailand Vietnam Socio Economic Panel</em>)</td></tr>
+              <tr><td><strong>UCS</strong></td><td>Chương trình Bao phủ chăm sóc sức khỏe toàn dân Thái Lan (<em>Universal Coverage Scheme</em>)</td></tr>
+              <tr><td><strong>FFS</strong></td><td>Cơ chế thanh toán theo phí dịch vụ (<em>Fee-for-Service</em>)</td></tr>
+              <tr><td><strong>DRG</strong></td><td>Cơ chế thanh toán theo nhóm bệnh chẩn đoán (<em>Diagnosis-Related Group</em>)</td></tr>
+              <tr><td><strong>WHO / SDG</strong></td><td>Tổ chức Y tế Thế giới / Mục tiêu phát triển bền vững</td></tr>
+              <tr><td><strong>OTC</strong></td><td>Thuốc không kê đơn (<em>Over-the-counter</em>)</td></tr>
+              <tr class="table-group"><td colspan="2">Phương pháp luận kinh tế lượng</td></tr>
+              <tr><td><strong>IV-2SLS</strong></td><td>Biến công cụ bình phương tối thiểu hai giai đoạn (<em>Instrumental Variables Two-Stage Least Squares</em>)</td></tr>
+              <tr><td><strong>SQREG</strong></td><td>Hồi quy phân vị đồng thời (<em>Simultaneous Quantile Regression</em>)</td></tr>
+              <tr><td><strong>TWFE / RIF-TWFE</strong></td><td>Mô hình hiệu ứng cố định hai chiều / Hồi quy hàm ảnh hưởng tái định tâm</td></tr>
+              <tr><td><strong>PSM</strong></td><td>Ghép cặp điểm xu hướng (<em>Propensity Score Matching</em>)</td></tr>
+              <tr><td><strong>VIF / ICC / ATE</strong></td><td>Hệ số phóng đại phương sai / Tương quan nội cụm / Tác động xử lý trung bình</td></tr>
+              <tr class="table-group"><td colspan="2">Ký hiệu biến số chính</td></tr>
+              <tr><td><code>INS</code> / <code>RURAL</code> / <code>BYPASSED</code></td><td>Biến giả hộ gia đình có BHYT / Khu vực nông thôn / Hành vi vượt tuyến</td></tr>
+              <tr><td><code>ln_INC</code></td><td>Logarit tự nhiên của thu nhập bình quân đầu người</td></tr>
+              <tr><td>$OOP_{in}$ / $OOP_{out}$ / $Q_{90}$</td><td>Chi tiêu OOP nội trú / Ngoại trú / Phân vị thứ 90 (ngưỡng chi phí y tế thảm họa)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Abstract -->
+      <section id="abstract" class="abstract-box">
+        <h2>Tóm tắt</h2>
+        <p>Bao phủ y tế toàn dân (UHC) được ghi nhận rộng rãi như một mục tiêu phát triển trọng yếu, song thực tiễn tại nhiều quốc gia thu nhập thấp và trung bình thấp phơi bày một nghịch lý dai dẳng: Tốc độ mở rộng diện tham gia BHYT vượt xa khả năng bảo hộ tài chính thực chất mà chương trình đó mang lại. Nghiên cứu này đặt nghịch lý đó làm đối tượng phân tích trực tiếp, tập trung làm rõ cơ chế nhân quả qua đó BHYT tác động đến OOP, đồng thời lượng hóa vai trò điều tiết của hành vi vượt tuyến trong việc khuếch đại hay giảm nhẹ gánh nặng tài chính hộ gia đình.</p>
+        <p>Về dữ liệu, nghiên cứu kết hợp hai nguồn bổ sung cho nhau: VHLSS 2024 và TVSEP giai đoạn 2007–2024, nhằm so sánh theo chiều dọc giữa hệ thống y tế Việt Nam và Thái Lan trong cùng khung thời gian cải cách thể chế. Về phương pháp, nghiên cứu triển khai đồng thời IV-2SLS để xử lý nội sinh, và SQREG / TWFE để khảo sát tính phi đồng nhất của tác động dọc theo toàn bộ phân phối chi tiêu.</p>
+        <p>Kết quả thực nghiệm cho thấy hiệu ứng kép tại Việt Nam. Ở phân vị thấp và trung bình của phân phối OOP, BHYT hành xử theo cơ chế truyền thống là việc loại bỏ rào cản giá dịch vụ kéo theo gia tăng lượng cầu điều trị ngoại trú (rủi ro đạo đức phía cầu) khiến tổng chi phí của hộ gia đình tăng lên. Tuy nhiên, chính tại ngưỡng nguy cơ chi tiêu thảm họa y tế, nơi năng lực bảo hộ của BHYT được kỳ vọng thể hiện rõ nhất, hiệu quả bảo vệ lại suy giảm đáng kể do chi phí đồng thanh toán và chi phí ngoài danh mục phát sinh từ hành vi vượt tuyến điều trị.</p>
+        <p>Phân tích so sánh thể chế với hệ thống Bao phủ Y tế Toàn dân của Thái Lan (UCS) thông qua dữ liệu mảng cung cấp bằng chứng để lý giải nguồn gốc của sự phân kỳ này. Trong khi cơ chế Phí dịch vụ hiện hành tại Việt Nam tạo ra động cơ cấu trúc cho các cơ sở y tế tuyến cao tiếp nhận bệnh nhân không phân tuyến và chỉ định dịch vụ vượt mức tối ưu, thì Mô hình khoán định suất gắn với chức năng gác cổng nghiêm ngặt của Thái Lan đã cắt đứt cơ chế lan truyền rủi ro từ hành vi tìm kiếm dịch vụ sang hộ gia đình, qua đó duy trì hiệu quả bảo hộ tài chính tại tất cả các phân vị chi tiêu.</p>
+        <p>Nghiên cứu cung cấp bằng chứng nhân quả để bác bỏ luận điểm quy gánh nặng tài chính y tế tại nông thôn Việt Nam cho tình trạng thiếu tính bao phủ. Ngược lại, chính cấu trúc khuyến khích thể chế hiện tại, chứ không phải quy mô bao phủ, mới là nhân tố quyết định hành vi vượt tuyến và, qua đó, mức độ rủi ro thảm họa y tế của hộ gia đình. Hàm ý chính sách nhằm hướng đến lộ trình hướng tới UHC của Việt Nam đòi hỏi sự dịch chuyển từ mục tiêu mở rộng độ phủ sang cải cách đồng bộ cơ chế thanh toán và kiện toàn hệ thống tại tuyến y tế cơ sở.</p>
+        <div class="keywords"><strong>Từ khóa:</strong> Bảo hiểm y tế; Chi tiêu thảm họa y tế; Hành vi vượt tuyến; IV-2SLS; TWFE; So sánh thể chế; Bao phủ y tế toàn dân.</div>
+      </section>
+
+      <!-- Section 1 -->
+      <section id="sec-1">
+        <h2>1. Giới thiệu</h2>
+        <p>Việt Nam đã đạt được những thành tựu mang tính bước ngoặt trong nỗ lực mở rộng độ bao phủ Bảo hiểm y tế (BHYT). Tính đến năm 2024, tỷ lệ bao phủ toàn dân đã vượt ngưỡng 92,1%, tiệm cận mục tiêu của Nghị quyết 20-NQ/TW về bảo vệ và chăm sóc sức khỏe nhân dân (GSO, 2024). Những bước tiến về khung pháp lý, đặc biệt là Luật BHYT sửa đổi, đã đánh dấu sự chuyển đổi mạnh mẽ từ mô hình bảo hiểm tự nguyện sang bảo hiểm bắt buộc, đặt nền móng vững chắc cho tiến trình Bao phủ Y tế Phổ quát (UHC).</p>
+        <p>Tuy nhiên, đằng sau sự gia tăng ấn tượng về độ bao phủ, hệ thống y tế vẫn đang đối mặt với một nghịch lý lớn: Gánh nặng chi phí y tế từ tiền túi (OOP) vẫn duy trì ở mức cao. Theo báo cáo của Ngân hàng Thế giới (2024), chi tiêu OOP chiếm khoảng 41,3% tổng chi tiêu y tế quốc gia, vượt xa ngưỡng an toàn 30–35% do Tổ chức Y tế Thế giới (WHO) khuyến cáo (WHO, 2023). Đáng quan ngại hơn, tình trạng chi tiêu y tế thảm họa vẫn liên tục đe dọa các hộ gia đình yếu thế, với tỷ lệ mắc phải tại khu vực nông thôn thường cao gấp đôi so với thành thị (GSO, 2024), tạo ra rào cản lớn trong việc hiện thực hóa công bằng y tế.</p>
+
+        <h3 id="sec-1-1">1.1 Vấn đề nghiên cứu</h3>
+        <p>Sự tồn tại dai dẳng của gánh nặng OOP, bất chấp tỷ lệ bao phủ BHYT tiệm cận mức tuyệt đối, làm nảy sinh câu hỏi về hiệu quả thực chất của chính sách BHYT. Nghịch lý này bắt nguồn từ những đặc điểm cấu trúc phức tạp và sự phân hóa về địa lý trong y tế tại Việt Nam:</p>
+        <ul>
+          <li><strong>Tại khu vực Nông thôn:</strong> Hạ tầng y tế cơ sở hạn chế cùng danh mục thuốc chi trả hẹp khiến người dân thường lựa chọn tự điều trị bằng thuốc không kê đơn (OTC) cho các bệnh lý thông thường, tức là chịu toàn bộ chi phí OOP, trong khi vẫn tiếp tục đóng bảo hiểm (Lee et al., 2019). Khi bệnh lý trở nên nặng hơn và đòi hỏi can thiệp kỹ thuật cao, các hộ gia đình này đối mặt với gánh nặng tài chính kép: Chi phí di chuyển lên tuyến trên và mức đồng thanh toán cao hơn do tự ý vượt tuyến.</li>
+          <li><strong>Tại khu vực Thành thị:</strong> Sự tập trung của các bệnh viện tuyến cuối tạo điều kiện thuận lợi cho việc tiếp cận dịch vụ kỹ thuật cao. Tại đây, BHYT dễ dàng kích hoạt rủi ro đạo đức từ cả phía cung và phía cầu, làm gia tăng tần suất sử dụng dịch vụ ngoại trú và các loại thuốc ngoài danh mục, gián tiếp đẩy tổng mức chi tiêu OOP lên cao (Thuong et al., 2020) ngay cả khi tỷ lệ đồng thanh toán giảm.</li>
+        </ul>
+        <p>Hai cơ chế trên cho thấy BHYT không nhất thiết hoạt động theo cách tuyến tính: Tác động của nó lên gánh nặng tài chính hộ gia đình phụ thuộc vào vị trí trong phân phối chi tiêu, đặc điểm địa lý, và quyết định nhất là cấu trúc khuyến khích được tạo ra bởi cơ chế thanh toán nhà cung cấp. Câu hỏi nghiên cứu đặt ra là tại phân vị chi tiêu nào, thông qua cơ chế nào, và trong điều kiện thể chế nào thì BHYT phát huy hay triệt tiêu năng lực bảo hộ tài chính?</p>
+
+        <h3 id="sec-1-2">1.2 Mục tiêu và đóng góp nghiên cứu</h3>
+        <p>Để giải quyết câu hỏi nghiên cứu trên, nghiên cứu này áp dụng một hệ thống phương pháp định lượng đồng bộ, bao gồm: Mô hình Biến công cụ (IV-2SLS), Hồi quy phân vị đồng thời (SQREG) và Ghép cặp điểm xu hướng (PSM) trên bộ dữ liệu VHLSS năm 2024 kết hợp bằng chứng từ dữ liệu mảng TVSEP (2007–2024). Nghiên cứu tập trung trả lời ba câu hỏi cốt lõi:</p>
+        <ol>
+          <li><strong>Hiệu ứng kép của BHYT:</strong> Sau khi kiểm soát nội sinh, tác động nhân quả của BHYT lên chi phí nội trú thảm họa và chi phí ngoại trú thường nhật vận hành theo cơ chế đối lập nhau như thế nào, và tại ngưỡng chi tiêu nào thì chiều hướng tác động đảo chiều?</li>
+          <li><strong>Cơ chế điều tiết của hành vi vượt tuyến:</strong> Hành vi tự ý vượt tuyến khuếch đại hay triệt tiêu năng lực bảo hộ tài chính của BHYT dọc theo phân phối chi tiêu, và điều này phụ thuộc vào những yếu tố thể chế nào?</li>
+          <li><strong>Bài học so sánh chính sách:</strong> Sự bảo hộ tài chính của BHYT giữa Việt Nam và Thái Lan có thể quy về những khác biệt thiết kế chính sách nào giữa cơ chế Phí dịch vụ và cơ chế Khoán định suất và hàm ý chính sách rút ra là gì (Feldstein, 2011)?</li>
+        </ol>
+        <p>Nghiên cứu mang lại ba đóng góp mới về mặt học thuật và thực tiễn: (i) Lần đầu tiên phân tách chi tiết cấu trúc OOP để lượng hóa tính phi tuyến của BHYT thông qua Hiệu ứng kép; (ii) Lượng hóa sự leo thang của chi phí vượt tuyến thông qua lăng kính hồi quy phân vị, giúp nhận diện chính xác ngưỡng thảm họa; và (iii) Cung cấp bằng chứng nhân quả cập nhật nhất từ dữ liệu quy mô lớn VHLSS 2024 kết hợp đối sánh xuyên quốc gia với dữ liệu mảng TVSEP qua 9 làn sóng khảo sát (2007–2024) giữa Việt Nam và Thái Lan.</p>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="sec-2">
+        <h2>2. Cơ sở lý thuyết và tổng quan tài liệu</h2>
+        <p>Nghiên cứu xây dựng khung phân tích dựa trên sự tổng hợp lý thuyết kinh tế học y tế của Folland et al. (2024) và mô hình chi phí thời gian của Sarkodie (2022), đặt trong bối cảnh mô hình vốn sức khỏe tổng quát của Grossman (1972). Theo đó, cơ chế tác động của BHYT đến hành vi tiêu dùng dịch vụ và chi tiêu tiền túi (OOP) được diễn giải thông qua hai kênh truyền dẫn chính: (i) Kênh giá tài chính và (ii) Kênh chi phí thời gian.</p>
+
+        <h3 id="sec-2-1">2.1 Cơ chế đồng chi trả, Rủi ro đạo đức và Độ co giãn của cầu</h3>
+        <p>Theo Folland et al. (2024), cầu đối với dịch vụ y tế chịu sự bóp méo mạnh mẽ bởi cơ chế bảo hiểm. Trong điều kiện không có bảo hiểm, cá nhân đối mặt với giá thị trường toàn phần ($P_M$). Khi có BHYT, thông qua tỷ lệ đồng chi trả ($r$, với $0 &lt; r &lt; 1$), giá thực tế tại thời điểm sử dụng dịch vụ (<em>effective out-of-pocket price</em>) giảm xuống còn $rP_M$.</p>
+
+        <figure>
+          <img src="latex_manuscript/figures/lythuyetcungcauFolland.bmp" alt="Tác động của tỷ lệ đồng chi trả đến cầu chăm sóc sức khỏe">
+          <figcaption>Hình 1: Tác động của tỷ lệ đồng chi trả đến cầu chăm sóc sức khỏe (Nguồn: Folland et al., 2024)</figcaption>
+        </figure>
+
+        <p>Sự sụt giảm giá biên này tạo ra hiệu ứng thay thế, làm dịch chuyển lượng cầu từ $Q_0$ lên $Q_1$. Tuy nhiên, Arrow (1963) nhấn mạnh rằng sự chênh lệch giữa chi phí biên xã hội và chi phí biên cá nhân kích hoạt hiện tượng rủi ro đạo đức. Do không gánh chịu toàn bộ chi phí, người bệnh có xu hướng gia tăng sử dụng các dịch vụ ngoại trú, thuốc men hoặc xét nghiệm vượt mức cần thiết. Hệ quả là, BHYT có thể dẫn đến sự gia tăng tổng chi tiêu OOP thay vì cắt giảm như kỳ vọng ban đầu.</p>
+
+        <h3 id="sec-2-2">2.2 Vai trò điều tiết của Giá thời gian và Khác biệt không gian</h3>
+        <p>Dựa trên khung phân tích của Sarkodie (2022), tổng chi phí thực tế (<em>Full Price</em> — $\pi$) mà người bệnh gánh chịu bao gồm cả chi phí tiền mặt và chi phí cơ hội của thời gian:</p>
+        <div class="eq-block">
+          <div class="eq-math">$$\pi_{ij} = \underbrace{r \cdot P_{M}}_{\text{Chi phí tài chính (OOP)}} + \underbrace{w_i \cdot (T_{\text{travel}} + T_{\text{wait}})}_{\text{Chi phí thời gian}}$$</div>
+          <div class="eq-num">(1)</div>
+        </div>
+        <p>Trong đó, $w_i$ là chi phí cơ hội của thời gian; $T_{\text{travel}}$ và $T_{\text{wait}}$ là thời gian di chuyển và chờ đợi. Mô hình này cho thấy sự phân hóa cấu trúc giữa hai khu vực:</p>
+        <ol>
+          <li><strong>Tại thành thị:</strong> $T_{\text{travel}}$ thấp khiến tổng chi phí $\pi$ bị chi phối bởi $rP_M$. BHYT dễ dàng kích hoạt rủi ro đạo đức, đẩy cao tần suất khám ngoại trú và các chi phí thuốc ngoài danh mục.</li>
+          <li><strong>Tại nông thôn:</strong> Mặc dù $rP_M$ giảm, nhưng $T_{\text{travel}}$ lớn là rào cản chủ đạo. Với bệnh nhẹ, người dân ưu tiên tự điều trị để tiết kiệm thời gian. Tuy nhiên, khi mắc bạo bệnh buộc phải vượt tuyến, BHYT chuyển trạng thái từ công cụ kích cầu sang lưới an sinh nhằm hấp thụ các cú sốc tài chính thảm họa.</li>
+        </ol>
+
+        <h3 id="sec-2-3">2.3 Hành vi vượt tuyến</h3>
+        <p>Sự gia tăng của chi phí OOP khi vượt tuyến có thể được giải thích thông qua lý thuyết về Cầu sức khỏe của Grossman (1972) và Sarkodie (2022). Theo đó, người bệnh tối đa hóa hữu dụng dựa trên Mức giá toàn phần ($P_f$) của dịch vụ y tế:</p>
+        <div class="eq-block">
+          <div class="eq-math">$$P_f = P_m + w \cdot t$$</div>
+          <div class="eq-num">(2)</div>
+        </div>
+        <p>Trong đó $P_m$ là chi phí tài chính trực tiếp (viện phí, thuốc men), $w$ là chi phí cơ hội của thời gian (mức lương/thu nhập cận biên), và $t$ là tổng thời gian tiêu tốn (thời gian di chuyển, chờ đợi khám). Tại tuyến y tế cơ sở, dù $P_m$ được BHYT chi trả gần như toàn bộ, nhưng tình trạng thiếu hụt thuốc men và bác sĩ chuyên khoa khiến thời gian chờ đợi và điều trị ($t$) kéo dài. Do đó, người dân nông thôn đánh giá $P_f$ tại tuyến cơ sở thực chất đắt đỏ hơn tuyến trên và chấp nhận vượt tuyến (chịu chi phí phạt gia tăng $P_m$) để đổi lấy sự sụt giảm nhanh chóng của $t$.</p>
+
+        <h3 id="sec-2-4">2.4 Tổng quan nghiên cứu</h3>
+        <div class="table-wrapper">
+          <div class="table-caption">Bảng 1: Tổng hợp các nghiên cứu thực nghiệm tiêu biểu tại Việt Nam</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Nghiên cứu</th>
+                <th>Dữ liệu</th>
+                <th>Phương pháp</th>
+                <th>Kết quả chính</th>
+                <th>Hạn chế</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Jowett et al. (2003)</td>
+                <td>Khảo sát 3 tỉnh (1999)</td>
+                <td>OLS / Heckman</td>
+                <td>Giảm OOP đáng kể (đặc biệt nội trú)</td>
+                <td>Mẫu giới hạn 3 tỉnh</td>
+              </tr>
+              <tr>
+                <td>Thuong et al. (2020); Nguyen et al. (2023)</td>
+                <td>VHLSS 2014–2016</td>
+                <td>PSM / DR-DID</td>
+                <td>Tăng lượt khám ngoại trú; chưa giảm OOP</td>
+                <td>Chưa xét hành vi vượt tuyến</td>
+              </tr>
+              <tr>
+                <td>Lee et al. (2019)</td>
+                <td>VHLSS 2016</td>
+                <td>Tobit</td>
+                <td>Giảm OOP nông thôn ~12%</td>
+                <td>Thiếu đánh giá phi tuyến</td>
+              </tr>
+              <tr>
+                <td>Giang et al. (2022)</td>
+                <td>Khảo sát 3 tỉnh (2019–2020)</td>
+                <td>Logit</td>
+                <td>BHYT chưa giảm sốc tài chính ở người già</td>
+                <td>Chệch do thiết kế cắt ngang</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="sec-2-5">2.5 Khoảng trống học thuật và đóng góp của nghiên cứu</h3>
+        <ul>
+          <li><strong>Xử lý nội sinh:</strong> Sử dụng Biến công cụ (IV) cấp xã để giải quyết triệt để hiện tượng tự lựa chọn tham gia bảo hiểm.</li>
+          <li><strong>Phân rã cấu trúc chi phí:</strong> Bóc tách OOP thành nội trú (thảm họa) và ngoại trú (rủi ro đạo đức) để nhận diện tính chất đối lập trong tác động của BHYT.</li>
+          <li><strong>Lượng hóa tính phi tuyến:</strong> Sử dụng hồi quy phân vị (SQREG) để đo lường mức độ bảo vệ tài chính tại đỉnh rủi ro ($Q_{90}$), nơi các mô hình hồi quy trung bình thường bỏ qua.</li>
+        </ul>
+
+        <h3 id="sec-2-6">2.6 Kinh nghiệm quốc tế về thiết kế thể chế và so sánh với Thái Lan</h3>
+        <p>Hệ thống Bao phủ Y tế Toàn dân (Universal Coverage Scheme — UCS) của Thái Lan, khởi xướng từ năm 2001 (thường gọi là chính sách "30-Baht"), được Tổ chức Y tế Thế giới đánh giá là một mô hình chuẩn mực mang tính đối chứng (<em>counterfactual</em>) hoàn hảo (Pongpirul et al., 2009; Tangcharoensathien et al., 2011). Sự thành công của Thái Lan được định hình bởi hai trụ cột thể chế cốt lõi:</p>
+        <p><strong>Thứ nhất, cơ chế thanh toán Khoán định suất (Capitation) triệt tiêu rủi ro đạo đức từ phía cung:</strong> Khác với mô hình Phí dịch vụ (FFS) khuyến khích các cơ sở y tế chỉ định vượt mức (<em>supplier-induced demand</em>) để tối đa hóa doanh thu, mô hình UCS của Thái Lan cấp trước một khoản ngân sách cố định tính trên đầu người cho các mạng lưới y tế địa phương (Mills, 2014). Cơ chế này chuyển rủi ro tài chính sang nhà cung cấp dịch vụ, buộc bệnh viện kiểm soát chi phí cận lâm sàng nghiêm ngặt.</p>
+        <p><strong>Thứ hai, thiết lập mạng lưới Người gác cổng (Gatekeeper) bắt buộc để điều hướng bệnh nhân:</strong> Người dân Thái Lan bắt buộc đăng ký và khám chữa bệnh ban đầu tại một Đơn vị Hợp đồng Chăm sóc Ban đầu (CUP) nơi cư trú (Pongpirul &amp; Robinson, 2011). Nếu tự ý vượt tuyến lên bệnh viện trung ương mà không có giấy chuyển viện, người bệnh phải tự chi trả 100% chi phí (trừ cấp cứu). Nghiên cứu của Limwattananon et al. (2015) chứng minh cơ chế này đã kéo giảm mạnh mẽ tỷ lệ nghèo hóa do chi phí y tế ngay cả ở nhóm thu nhập thấp nhất.</p>
+      </section>
+
+      <!-- Section 3 -->
+      <section id="sec-3">
+        <h2>3. Phương pháp nghiên cứu</h2>
+
+        <h3 id="sec-3-1">3.1 Chiến lược ước lượng</h3>
+        <h4>Phân tích Dữ liệu VHLSS 2024</h4>
+        <p><strong>1. Phương pháp Biến công cụ hai giai đoạn (IV-2SLS):</strong> Để xử lý vấn đề nội sinh của biến BHYT ($\text{INS}_i$), nghiên cứu sử dụng biến công cụ ($Z_i$) là tỷ lệ bao phủ BHYT bình quân cấp xã tính theo phương pháp loại trừ chính hộ gia đình đang quan sát (<em>leave-one-out mean</em>) dựa trên hiệu ứng đồng cấp (Manski, 1993; Wagstaff, 2007):</p>
+        <div class="eq-block">
+          <div class="eq-math">$$Z_i = \frac{1}{N_{c}-1} \sum_{j \neq i}^{N_{c}} INS_{j}$$</div>
+          <div class="eq-num">(3)</div>
+        </div>
+        <p>Mô hình cấu trúc giai đoạn hai được thiết lập với các biến tương tác nhằm bóc tách tác động dị biệt theo khu vực nông thôn và hành vi vượt tuyến:</p>
+        <div class="eq-block">
+          <div class="eq-math">$$\ln(OOP_i + 1) = \alpha + \beta_1 \widehat{INS}_i + \beta_2 (\widehat{INS}_i \times RURAL_i) + \beta_3 (\widehat{INS}_i \times RURAL_i \times BYP_i) + \gamma X_i + \delta_p + \epsilon_i$$</div>
+          <div class="eq-num">(4)</div>
+        </div>
+        <p><strong>2. Hồi quy Phân vị Đồng thời (SQREG):</strong> Ước lượng hàm phân vị có điều kiện $Q_{\tau}(\ln OOP_i \mid W_i) = W_i^\top \beta(\tau)$ tại các ngưỡng $\tau \in \{0.25, 0.50, 0.75, 0.90\}$ (Koenker &amp; Bassett, 1978; Bitler et al., 2006) với sai số chuẩn Bootstrap.</p>
+        <p><strong>3. Ghép cặp điểm xu hướng (PSM):</strong> Áp dụng thuật toán láng giềng gần nhất ($k=1$) trên vùng hỗ trợ chung (<em>Common Support</em>) để ước lượng Tác động Xử lý Trung bình $ATE = E[\ln OOP_i(1) - \ln OOP_i(0) \mid P(X_i)]$ (Rosenbaum &amp; Rubin, 1983).</p>
+
+        <h4>Phân tích TVSEP 2007–2024: So sánh với Thái Lan</h4>
+        <p><strong>1. Mô hình Hiệu ứng cố định hai chiều (TWFE):</strong> Kiểm soát đặc điểm bất biến theo thời gian của hộ gia đình ($\mu_i$) và các cú sốc vĩ mô theo năm ($\lambda_t$), với sai số chuẩn san cụm cấp thôn (<em>village</em>):</p>
+        <div class="eq-block">
+          <div class="eq-math">$$\ln(OOP\_real_{it}) = \alpha + \beta_1 INS_{it} + \beta_2 (INS \times THAI)_{it} + \theta_1 BYP_{it} + \theta_2 (BYP \times THAI)_{it} + \gamma X_{it} + \mu_i + \lambda_t + \epsilon_{it}$$</div>
+          <div class="eq-num">(5)</div>
+        </div>
+        <p><strong>2. Phân tích tác động động học (Event-Study):</strong> Thiết lập tương tác 3 chiều ($INS \times THAI \times Wave$) qua 9 làn sóng khảo sát (2007–2024) để theo dõi quỹ đạo phân kỳ dài hạn giữa hai thể chế y tế.</p>
+
+        <h3 id="sec-3-2">3.2 Dữ liệu và Biến số</h3>
+        <p>Nghiên cứu kết hợp hai bộ vi dữ liệu quy mô lớn: (1) <strong>VHLSS 2024</strong> gồm $N = 46.995$ hộ gia đình đại diện quốc gia trên 63 tỉnh thành; và (2) <strong>TVSEP (2007–2024)</strong> theo dõi liên tục các hộ nông thôn tại 3 tỉnh Việt Nam (Hà Tĩnh, Thừa Thiên Huế, Đắk Lắk) và 3 tỉnh Thái Lan (Buriram, Ubon Ratchathani, Nakhon Phanom) với $N = 31.779$ quan sát sau làm sạch ($N = 29.473$ trong hồi quy phân vị $Q_{90}$ và $N = 23.754$ trong hồi quy TWFE sau khi loại bỏ các quan sát đơn lẻ). Chi tiêu y tế trong TVSEP được khử lạm phát theo CPI (năm gốc 2010 = 100) và quy đổi sang USD theo Ngang giá sức mua (PPP) từ Ngân hàng Thế giới (World Bank, 2025).</p>
+
+        <div class="table-wrapper">
+          <div class="table-caption">Bảng 2: Định nghĩa, Ký hiệu và biến số giữa hai bộ dữ liệu</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Tên biến</th>
+                <th>Mô tả chi tiết</th>
+                <th class="num">VHLSS</th>
+                <th class="num">TVSEP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="table-group"><td colspan="4">Biến phụ thuộc (Dependent Variables)</td></tr>
+              <tr><td><code>ln_OOP</code></td><td>$\ln(\text{OOP} + 1)$ tính theo đơn vị nội tệ (Nghìn VNĐ)</td><td class="num">✓</td><td class="num">×</td></tr>
+              <tr><td><code>ln_OOP_in / out</code></td><td>Log(Chi phí Nội trú / Ngoại trú)</td><td class="num">✓</td><td class="num">×</td></tr>
+              <tr><td><code>ln_OOP_real</code></td><td>Log(OOP thực tế quy đổi PPP USD, khử lạm phát CPI 2010=100)</td><td class="num">×</td><td class="num">✓</td></tr>
+              <tr class="table-group"><td colspan="4">Biến độc lập và Cơ chế (Key Independent Variables)</td></tr>
+              <tr><td><code>INS</code></td><td>= 1 nếu hộ gia đình có BHYT; = 0 nếu ngược lại</td><td class="num">✓</td><td class="num">✓</td></tr>
+              <tr><td><code>BYPASSED</code></td><td>= 1 nếu khám vượt tuyến; = 0 nếu tuân thủ tuyến</td><td class="num">✓</td><td class="num">✓</td></tr>
+              <tr><td><code>THAI_dummy</code></td><td>= 1 nếu là hộ gia đình tại Thái Lan (cơ chế UCS)</td><td class="num">×</td><td class="num">✓</td></tr>
+              <tr><td><code>RURAL</code></td><td>= 1 nếu thuộc khu vực nông thôn (TVSEP là 100% nông thôn)</td><td class="num">✓</td><td class="num">100%</td></tr>
+              <tr class="table-group"><td colspan="4">Biến kiểm soát, Cú sốc &amp; Hiệu ứng cố định</td></tr>
+              <tr><td><code>ln_INC</code></td><td>Logarit tự nhiên của thu nhập bình quân đầu người</td><td class="num">✓</td><td class="num">×</td></tr>
+              <tr><td><code>AGE_HEAD / SEX / HH_SIZE</code></td><td>Tuổi chủ hộ, Giới tính chủ hộ (Nam=1) và Quy mô hộ gia đình</td><td class="num">✓</td><td class="num">✓</td></tr>
+              <tr><td><code>Health_shock</code></td><td>= 1 nếu có thành viên mắc bệnh nặng đột xuất trong kỳ</td><td class="num">×</td><td class="num">✓</td></tr>
+              <tr><td><code>IV_COMMUNE</code></td><td>Tỷ lệ bao phủ BHYT cấp xã (Biến công cụ <em>leave-one-out</em>)</td><td class="num">✓</td><td class="num">×</td></tr>
+              <tr><td>$\delta_p$ / $\mu_i$ / $\lambda_t$</td><td>Hiệu ứng cố định Tỉnh ($\delta_p$), Hộ gia đình ($\mu_i$) và Năm ($\lambda_t$)</td><td class="num">$\delta_p$</td><td class="num">$\mu_i, \lambda_t$</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section id="sec-4">
+        <h2>4. Kết quả và thảo luận</h2>
+
+        <h3 id="sec-4-1">4.1 Thống kê mô tả</h3>
+        <div class="table-wrapper">
+          <div class="table-caption">Bảng 3: Thống kê mô tả các biến số trong mô hình VHLSS ($N = 46.995$)</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Biến số</th>
+                <th class="num">Trung bình</th>
+                <th class="num">Độ lệch chuẩn</th>
+                <th class="num">Nhỏ nhất</th>
+                <th class="num">Lớn nhất</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="table-group"><td colspan="5">Biến phụ thuộc (đơn vị: Triệu VNĐ)</td></tr>
+              <tr><td>Tổng chi phí OOP</td><td class="num">5,578</td><td class="num">13,040</td><td class="num">0</td><td class="num">660,000</td></tr>
+              <tr><td>Chi phí Nội trú ($OOP_{in}$)</td><td class="num">1,495</td><td class="num">10,278</td><td class="num">0</td><td class="num">600,000</td></tr>
+              <tr><td>Chi phí Ngoại trú ($OOP_{out}$)</td><td class="num">1,341</td><td class="num">5,141</td><td class="num">0</td><td class="num">324,000</td></tr>
+              <tr><td>$\ln(OOP + 1)$ (tính theo Nghìn VNĐ)</td><td class="num">13,85</td><td class="num">2,42</td><td class="num">0</td><td class="num">18,83</td></tr>
+              <tr class="table-group"><td colspan="5">Biến độc lập chính &amp; Đặc điểm hộ gia đình</td></tr>
+              <tr><td>Bảo hiểm y tế (<code>INS_DUMMY</code>: 1=Có)</td><td class="num">0,971</td><td class="num">0,168</td><td class="num">0</td><td class="num">1</td></tr>
+              <tr><td>Hành vi vượt tuyến (<code>BYPASSED</code>: 1=Có)</td><td class="num">0,375</td><td class="num">0,484</td><td class="num">0</td><td class="num">1</td></tr>
+              <tr><td>Khu vực Nông thôn (<code>RURAL</code>: 1=Có)</td><td class="num">0,603</td><td class="num">0,489</td><td class="num">0</td><td class="num">1</td></tr>
+              <tr><td>Log thu nhập bình quân (<code>ln_INC</code>)</td><td class="num">4,162</td><td class="num">0,752</td><td class="num">0,697</td><td class="num">11,149</td></tr>
+              <tr><td>Tuổi chủ hộ (<code>AGE_HEAD</code>)</td><td class="num">53,945</td><td class="num">13,675</td><td class="num">10</td><td class="num">106</td></tr>
+              <tr><td>Giới tính chủ hộ (Nam=1)</td><td class="num">0,700</td><td class="num">0,458</td><td class="num">0</td><td class="num">1</td></tr>
+              <tr><td>Quy mô hộ gia đình (người)</td><td class="num">3,513</td><td class="num">1,646</td><td class="num">1</td><td class="num">16</td></tr>
+            </tbody>
+          </table>
+          <div class="table-note">Ghi chú: Thống kê đã áp dụng trọng số mẫu của VHLSS 2024. Tỷ lệ bao phủ BHYT hộ gia đình đạt 97,1%, nhưng bình quân mỗi hộ vẫn chi 5,578 triệu VNĐ/năm từ tiền túi và có 37,5% hộ ghi nhận hành vi vượt tuyến.</div>
+        </div>
+
+        <figure>
+          <img src="latex_manuscript/figures/Figure1a_Pie_BHYT.png" alt="Tỷ lệ bao phủ Bảo hiểm Y tế của hộ gia đình">
+          <figcaption>Hình 2: Tỷ lệ bao phủ Bảo hiểm Y tế của hộ gia đình (VHLSS 2024)</figcaption>
+        </figure>
+
+        <figure>
+          <img src="latex_manuscript/figures/Figure1b_StackedBar_OOP.png" alt="Cấu trúc chi phí y tế tiền túi phân theo Khu vực và Hành vi vượt tuyến">
+          <figcaption>Hình 3: Cấu trúc chi phí y tế tiền túi phân theo Khu vực và Hành vi vượt tuyến</figcaption>
+        </figure>
+
+        <figure>
+          <img src="latex_manuscript/figures/Figure1c_Boxplot_Bypass.png" alt="Phân phối Log(OOP) nhấn mạnh rủi ro thảm họa y tế ở phần đuôi">
+          <figcaption>Hình 4: Phân phối Log(OOP) nhấn mạnh rủi ro thảm họa y tế ở phần đuôi (Tail Risks)</figcaption>
+        </figure>
+
+        <figure>
+          <img src="latex_manuscript/figures/Figure2_Kernel_Density.png" alt="Phân phối mật độ Kernel Density của Log chi tiêu y tế tiền túi">
+          <figcaption>Hình 5: Phân phối mật độ (Kernel Density) của Log chi tiêu y tế tiền túi theo trạng thái BHYT</figcaption>
+        </figure>
+
+        <h3 id="sec-4-2">4.2 Hiệu ứng kép của BHYT (Mô hình IV-2SLS)</h3>
+        <div class="table-wrapper">
+          <div class="table-caption">Bảng 4: Tác động của BHYT lên cấu trúc chi phí OOP phân rã (Mô hình IV-2SLS)</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Biến độc lập</th>
+                <th class="num">(1) Log(Tổng OOP)</th>
+                <th class="num">(2) Log(OOP Nội trú)</th>
+                <th class="num">(3) Log(OOP Ngoại trú)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>BHYT (Cơ sở)</strong></td>
+                <td class="num"><strong>1.256***</strong><br>(0.177)</td>
+                <td class="num">-0.219<br>(0.155)</td>
+                <td class="num"><strong>0.292*</strong><br>(0.157)</td>
+              </tr>
+              <tr>
+                <td><strong>BHYT × Nông thôn</strong></td>
+                <td class="num"><strong>-0.967***</strong><br>(0.286)</td>
+                <td class="num">-0.115<br>(0.178)</td>
+                <td class="num">0.035<br>(0.137)</td>
+              </tr>
+              <tr>
+                <td>BHYT × Vượt tuyến</td>
+                <td class="num">2.413<br>(1.833)</td>
+                <td class="num">2.806<br>(2.172)</td>
+                <td class="num">0.405<br>(1.513)</td>
+              </tr>
+              <tr>
+                <td><strong>BHYT × Nông thôn × Vượt tuyến</strong></td>
+                <td class="num">-3.533<br>(2.151)</td>
+                <td class="num">-1.345<br>(2.431)</td>
+                <td class="num"><strong>-2.971*</strong><br>(1.707)</td>
+              </tr>
+              <tr>
+                <td>Nông thôn (Base)</td>
+                <td class="num"><strong>0.850***</strong><br>(0.262)</td>
+                <td class="num">0.083<br>(0.155)</td>
+                <td class="num">-0.026<br>(0.133)</td>
+              </tr>
+              <tr>
+                <td>Vượt tuyến (Base)</td>
+                <td class="num">-1.648<br>(1.795)</td>
+                <td class="num">-2.244<br>(2.092)</td>
+                <td class="num">0.443<br>(1.493)</td>
+              </tr>
+              <tr>
+                <td>Biến kiểm soát ($X$) &amp; Fixed Effects (Tỉnh)</td>
+                <td class="num">Có</td>
+                <td class="num">Có</td>
+                <td class="num">Có</td>
+              </tr>
+              <tr>
+                <td>Số quan sát ($N$)</td>
+                <td class="num">46.995</td>
+                <td class="num">46.995</td>
+                <td class="num">46.995</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-note">Ghi chú: Sai số chuẩn vững (Robust standard errors) san cụm theo cấp tỉnh trong ngoặc đơn. * p &lt; 0.10, ** p &lt; 0.05, *** p &lt; 0.01.</div>
+        </div>
+
+        <figure>
+          <img src="latex_manuscript/figures/Figure3_Combined_ForestPlot.png" alt="Hiệu ứng phân hóa của BHYT lên cấu trúc chi phí OOP">
+          <figcaption>Hình 6: Hiệu ứng phân hóa của BHYT lên cấu trúc chi phí OOP (Combined Forest Plot)</figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>Kích thích tiếp cận ở Ngoại trú (Hiệu ứng mở rộng):</strong> Hệ số BHYT cơ sở mang dấu dương ở Tổng OOP ($+1.256, p &lt; 0.01$) và Ngoại trú ($+0.292, p &lt; 0.10$), xác nhận thẻ BHYT gỡ bỏ rào cản giá ban đầu, khai thông cầu y tế bị kìm nén và làm tăng tần suất khám ngoại trú kèm chi phí thuốc ngoài danh mục.</li>
+          <li><strong>Lưới an sinh tại nông thôn và tác động răn đe khi vượt tuyến:</strong> Tương tác <code>BHYT × Nông thôn</code> giảm mạnh Tổng OOP ($-0.967, p &lt; 0.01$), và tương tác 3 chiều <code>BHYT × Nông thôn × Vượt tuyến</code> giảm kỷ lục ở ngoại trú ($-2.971, p &lt; 0.10$), cho thấy cơ chế đồng chi trả khi vượt tuyến đang răn đe hiệu quả các ca vượt tuyến ngoại trú không cần thiết ở nông thôn.</li>
+        </ul>
+
+        <h3 id="sec-4-3">4.3 Tác động dọc theo phân phối thảm họa (SQREG)</h3>
+        <div class="table-wrapper">
+          <div class="table-caption">Bảng 5: Tóm tắt tác động của BHYT và hành vi Vượt tuyến theo phân vị chi phí (SQREG)</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Biến độc lập</th>
+                <th class="num">(1) Q25</th>
+                <th class="num">(2) Q50</th>
+                <th class="num">(3) Q75</th>
+                <th class="num">(4) Q90</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Vượt tuyến</strong></td>
+                <td class="num"><strong>0.558***</strong><br>(0.081)</td>
+                <td class="num"><strong>0.916***</strong><br>(0.088)</td>
+                <td class="num"><strong>1.654***</strong><br>(0.121)</td>
+                <td class="num"><strong>2.039***</strong><br>(0.228)</td>
+              </tr>
+              <tr>
+                <td><strong>BHYT × Vượt tuyến</strong></td>
+                <td class="num">-0.045<br>(0.083)</td>
+                <td class="num"><strong>-0.290***</strong><br>(0.090)</td>
+                <td class="num"><strong>-0.643***</strong><br>(0.125)</td>
+                <td class="num"><strong>-0.605***</strong><br>(0.228)</td>
+              </tr>
+              <tr>
+                <td>Pseudo $R^2$</td>
+                <td class="num">0.202</td>
+                <td class="num">0.209</td>
+                <td class="num">0.260</td>
+                <td class="num">0.314</td>
+              </tr>
+              <tr>
+                <td>Số quan sát ($N$)</td>
+                <td class="num" colspan="4">46.995</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-note">Ghi chú: Sai số chuẩn bootstrap (100 lần lặp) trong ngoặc đơn. *** p &lt; 0.01.</div>
+        </div>
+        <p>Hình phạt vượt tuyến leo thang từ $0.558$ ở $Q_{25}$ lên mức thảm họa $2.039$ tại đỉnh rủi ro $Q_{90}$. Tại đúng ngưỡng $Q_{90}$ này, BHYT đóng vai trò như một chiếc phanh hãm khẩn cấp (<code>BHYT × Vượt tuyến = -0.605***</code>), giúp giảm nhẹ cú sốc tài chính dù không triệt tiêu hoàn toàn rủi ro.</p>
+
+        <h3 id="sec-4-4">4.4 Nhận diện nguyên nhân thể chế: So sánh với Thái Lan thông qua TVSEP</h3>
+        <figure>
+          <img src="latex_manuscript/figures/oop_trend_overall.png" alt="Xu hướng chi phí y tế tiền túi trung bình tại Việt Nam và Thái Lan">
+          <figcaption>Hình 7: Xu hướng chi phí y tế tiền túi trung bình tại Việt Nam và Thái Lan (2007–2024)</figcaption>
+        </figure>
+
+        <div class="table-wrapper">
+          <div class="table-caption">Bảng 6: Tác động chênh lệch thể chế đến OOP (Việt Nam so với Thái Lan — TVSEP)</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Biến độc lập</th>
+                <th class="num">Baseline (TWFE Mean)</th>
+                <th class="num">Catastrophic ($Q_{90}$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>BHYT (Chung - VN)</td>
+                <td class="num">-0.077</td>
+                <td class="num"><strong>0.301***</strong></td>
+              </tr>
+              <tr>
+                <td><strong>BHYT × Thái Lan</strong></td>
+                <td class="num"><strong>0.554***</strong></td>
+                <td class="num"><strong>-0.690***</strong></td>
+              </tr>
+              <tr>
+                <td>Vượt tuyến (Chung - VN)</td>
+                <td class="num"><strong>0.065***</strong></td>
+                <td class="num"><strong>-0.354***</strong></td>
+              </tr>
+              <tr>
+                <td>Vượt tuyến × Thái Lan</td>
+                <td class="num">0.014</td>
+                <td class="num"><strong>0.395***</strong></td>
+              </tr>
+              <tr>
+                <td>Kiểm soát FE Hộ &amp; Năm</td>
+                <td class="num">Có</td>
+                <td class="num">Có</td>
+              </tr>
+              <tr>
+                <td>Số quan sát ($N$)</td>
+                <td class="num">23.754</td>
+                <td class="num">29.473</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-note">Ghi chú: Biến phụ thuộc là Log(OOP PPP USD Real). *** p &lt; 0.01.</div>
+        </div>
+
+        <figure>
+          <img src="latex_manuscript/figures/gbox_ins_country.png" alt="Phân phối chi phí y tế tiền túi theo trạng thái BHYT và Quốc gia">
+          <figcaption>Hình 8: Phân phối chi phí y tế tiền túi (Log OOP) theo trạng thái BHYT và Quốc gia</figcaption>
+        </figure>
+
+        <figure>
+          <img src="latex_manuscript/figures/g_dynamic_effect.png" alt="Dynamic Effects của BHYT lên OOP qua các năm của Việt Nam so với Thái Lan">
+          <figcaption>Hình 9: Dynamic Effects của BHYT lên OOP qua các năm của Việt Nam so với Thái Lan</figcaption>
+        </figure>
+
+        <h3 id="sec-4-5">4.5 Kiểm định dữ liệu và tính vững của mô hình</h3>
+        <p>Kiểm định đa cộng tuyến ghi nhận giá trị VIF trung bình đạt <strong>4.14</strong> (thấp hơn nhiều so với ngưỡng 10). Kiểm định Pagan-Hall ($p &lt; 0.001$) và ICC cấp tỉnh ($7.06\%$) xác nhận phương sai sai số thay đổi và tương quan nội cụm, đã được xử lý triệt để bằng sai số chuẩn mạnh san cụm theo tỉnh. Đồng thời, ước lượng Ghép cặp điểm xu hướng (PSM) trên vùng hỗ trợ chung ($N = 46.744$ quan sát ghép cặp) cho kết quả $ATE = +0.513^{***}$ ($SE = 0.083$), khẳng định tính vững của hiệu ứng mở rộng chi tiêu.</p>
+
+        <div class="table-wrapper">
+          <div class="table-caption">Bảng 7: Tác động trung bình (ATE) của BHYT lên chi phí OOP (Mô hình PSM)</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Chỉ tiêu</th>
+                <th class="num">Kết quả Log(Tổng OOP)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Tác động xử lý trung bình (ATE): BHYT (1 vs. 0)</strong></td><td class="num"><strong>0.513***</strong> (0.083)</td></tr>
+              <tr><td>Thuật toán &amp; Số láng giềng ghép cặp ($k$)</td><td class="num">Probit / $k = 1$</td></tr>
+              <tr><td>Cố định hiệu ứng tỉnh (Province FE)</td><td class="num">Có</td></tr>
+              <tr><td>Số quan sát ban đầu / Sau loại trừ vi phạm Overlap</td><td class="num">46.995 / 46.744</td></tr>
+            </tbody>
+          </table>
+          <div class="table-note">Ghi chú: Sai số chuẩn Abadie-Imbens robust trong ngoặc đơn. *** p &lt; 0.01.</div>
+        </div>
+
+        <figure>
+          <img src="latex_manuscript/figures/Figure3_Balance_Plot.png" alt="Đánh giá chất lượng ghép cặp đối với biến Log Thu nhập">
+          <figcaption>Hình 10: Đánh giá chất lượng ghép cặp (Balance Plot) đối với biến Log Thu nhập</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>Kiểm định biến công cụ yếu:</strong> Khi đồng thời công cụ hóa 4 biến nội sinh trong IV-2SLS, thống kê Kleibergen–Paap rk Wald $F = 2.77$. Tuy nhiên, kiểm định vững với công cụ yếu <strong>Anderson–Rubin Wald test</strong> đạt $F(4, 62) = 8.40$ ($p &lt; 0.001$), bác bỏ mạnh mẽ giả thuyết không và xác nhận ý nghĩa thống kê vững chắc của nhóm biến BHYT và các tương tác.
+        </div>
+
+        <h3 id="sec-4-6">4.6 Tổng hợp các kết quả</h3>
+        <ul>
+          <li><strong>Nghịch lý mở rộng chi phí:</strong> BHYT làm tăng mức OOP trung bình ($+51.3\%$ theo PSM) do gỡ bỏ rào cản giá ban đầu, kích thích khám ngoại trú thường xuyên và phát sinh thuốc/dịch vụ ngoài danh mục.</li>
+          <li><strong>Sự phân hóa không gian và rủi ro chéo:</strong> Tại nông thôn, BHYT phát huy vai trò đệm giảm xóc (hệ số $-0.967^{***}$ ở mô hình có trọng số và $-1.147^{***}$ ở mô hình không trọng số) và đóng vai trò phanh hãm khẩn cấp tại ngưỡng thảm họa $Q_{90}$ ($-0.605^{***}$).</li>
+          <li><strong>Căn nguyên thể chế &amp; Đánh đổi Hiệu quả – Công bằng:</strong> Gánh nặng tài chính tại Việt Nam bắt nguồn từ cơ chế thanh toán Phí dịch vụ (FFS) kết hợp chính sách thông tuyến làm suy yếu vai trò gác cổng của y tế cơ sở, đồng thời hình phạt đồng chi trả khi vượt tuyến vô tình tạo ra gánh nặng lũy thoái đối với người nghèo nông thôn mắc bệnh hiểm nghèo.</li>
+        </ul>
+      </section>
+
+      <!-- Section 5 -->
+      <section id="sec-5">
+        <h2>5. Kết luận và hàm ý chính sách</h2>
+        <p>Nghiên cứu bác bỏ quan điểm tuyến tính cho rằng mở rộng diện bao phủ BHYT tự động kéo giảm chi tiêu y tế từ tiền túi. Để hướng tới mục tiêu Bao phủ Y tế Phổ quát bền vững (SDG 3.8) vào năm 2030, Việt Nam cần triển khai lộ trình cải cách đồng bộ trên 5 trụ cột: (1) Dịch chuyển cơ chế thanh toán từ Phí dịch vụ sang <strong>Khoán định suất (Capitation)</strong> tại tuyến cơ sở và <strong>DRG</strong> cho điều trị nội trú tuyến trên; (2) Đầu tư thực chất vào danh mục thuốc mãn tính và giảm thời gian chờ đợi tại Trạm y tế xã để giữ chân bệnh nhân tự nguyện; (3) Nâng cao kiến thức sức khỏe cộng đồng và sử dụng thuốc OTC an toàn; (4) Miễn giảm hình phạt vượt tuyến cho nhóm yếu thế mắc bạo bệnh để đảm bảo công bằng theo chiều dọc; và (5) Tái thiết lập hệ thống Người gác cổng vững chắc tại tuyến y tế ban đầu.</p>
+
+        <div class="table-wrapper">
+          <div class="table-caption">Bảng 8: Thang bậc Chính sách — Lộ trình cải cách BHYT hướng tới năm 2030</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Tiêu chí cốt lõi</th>
+                <th>Việt Nam (Hiện tại)</th>
+                <th>Thái Lan (Tham chiếu UCS)</th>
+                <th>Đề xuất cho VN (Tầm nhìn 2030)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cơ chế thanh toán</strong> (Phía Cung)</td>
+                <td>Phí dịch vụ (FFS). Tạo động lực lạm dụng chỉ định (SID).</td>
+                <td>Khoán định suất (Capitation) &amp; DRG. Chuyển rủi ro sang cơ sở y tế.</td>
+                <td>Áp dụng Khoán định suất cho y tế cơ sở và DRG cho nội trú tuyến trên.</td>
+              </tr>
+              <tr>
+                <td><strong>Hệ thống Gác cổng</strong></td>
+                <td>Lỏng lẻo. Chủ yếu dùng hình phạt đồng chi trả để cản bước.</td>
+                <td>Nghiêm ngặt. Đăng ký cố định tại tuyến chăm sóc ban đầu (CUP).</td>
+                <td>Đầu tư thực chất cho tuyến xã (mở rộng thuốc mãn tính) để giữ chân bệnh nhân.</td>
+              </tr>
+              <tr>
+                <td><strong>Triết lý Công bằng</strong></td>
+                <td>Vị lợi: Tối đa hóa khả năng tiếp cận cơ bản cho số đông.</td>
+                <td>Bình đẳng: Xóa bỏ rào cản tài chính tại điểm sử dụng dịch vụ.</td>
+                <td>Công bằng theo chiều dọc: Miễn trừ phạt vượt tuyến cho nhóm yếu thế mắc bạo bệnh.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 6 -->
+      <section id="sec-6">
+        <h2>6. Giới hạn của nghiên cứu và hướng phát triển</h2>
+        <p>Nghiên cứu ghi nhận ba hạn chế khách quan: (i) Sai số hồi tưởng (<em>recall bias</em>) trong khảo sát chi tiêu y tế 12 tháng và hao hụt mẫu theo thời gian trong dữ liệu mảng TVSEP vùng nông thôn; (ii) Thiếu các biến đo lường trực tiếp phía cung như khoảng cách địa lý từ nhà tới bệnh viện hay mật độ giường bệnh; và (iii) Dạng hàm biến đổi $\ln(OOP + 1)$ đối với các hộ có chi tiêu bằng 0. Các nghiên cứu tiếp theo có thể mở rộng theo hướng kinh tế lượng không gian và liên kết dữ liệu khảo sát hộ gia đình với dữ liệu thanh toán bồi thường hành chính của Bảo hiểm Xã hội Việt Nam.</p>
+      </section>
+
+      <!-- Appendix -->
+      <section id="appendix">
+        <h2>Phụ lục số liệu &amp; Kiểm định kinh tế lượng</h2>
+
+        <h3 id="app-a1">Phụ lục A.1 – Phân tích dữ liệu VHLSS 2024</h3>
+        <div class="table-wrapper">
+          <div class="table-caption">Bảng A.1: Thống kê mô tả biến công cụ &amp; các biến chính VHLSS ($N = 46.995$)</div>
+          <table>
+            <thead>
+              <tr><th>Biến số</th><th class="num">Trung bình</th><th class="num">Độ lệch chuẩn</th><th class="num">Min</th><th class="num">Max</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Tỷ lệ BHYT cấp xã (<code>IV_COMMUNE</code>)</td><td class="num">0.925</td><td class="num">0.100</td><td class="num">0.026</td><td class="num">1.000</td></tr>
+              <tr><td>Bảo hiểm y tế hộ gia đình (<code>INS_DUMMY</code>)</td><td class="num">0.971</td><td class="num">0.168</td><td class="num">0</td><td class="num">1</td></tr>
+              <tr><td>Hành vi vượt tuyến (<code>BYPASSED</code>)</td><td class="num">0.375</td><td class="num">0.484</td><td class="num">0</td><td class="num">1</td></tr>
+              <tr><td>Khu vực Nông thôn (<code>RURAL</code>)</td><td class="num">0.603</td><td class="num">0.489</td><td class="num">0</td><td class="num">1</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrapper">
+          <div class="table-caption">Bảng C.1: Kết quả đầy đủ Hồi quy phân vị đồng thời (SQREG - VHLSS, $N = 46.995$)</div>
+          <table>
+            <thead>
+              <tr><th>Biến độc lập</th><th class="num">Q25</th><th class="num">Q50</th><th class="num">Q75</th><th class="num">Q90</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>BHYT (Cơ sở)</td><td class="num">0.585*** (0.025)</td><td class="num">0.681*** (0.023)</td><td class="num">0.669*** (0.033)</td><td class="num">0.675*** (0.043)</td></tr>
+              <tr><td>Vượt tuyến</td><td class="num">0.558*** (0.081)</td><td class="num">0.916*** (0.088)</td><td class="num">1.654*** (0.121)</td><td class="num">2.039*** (0.228)</td></tr>
+              <tr><td>BHYT × Nông thôn</td><td class="num">-0.198*** (0.030)</td><td class="num">-0.073*** (0.024)</td><td class="num">0.014 (0.041)</td><td class="num">-0.011 (0.064)</td></tr>
+              <tr><td>BHYT × Vượt tuyến</td><td class="num">-0.045 (0.083)</td><td class="num">-0.290*** (0.090)</td><td class="num">-0.643*** (0.125)</td><td class="num">-0.605*** (0.228)</td></tr>
+              <tr><td>BHYT × Nông thôn × Vượt tuyến</td><td class="num">0.170*** (0.019)</td><td class="num">0.079*** (0.017)</td><td class="num">0.055** (0.025)</td><td class="num">0.044 (0.031)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrapper">
+          <div class="table-caption">Bảng D.1 &amp; E.1: Chẩn đoán khuyết tật mô hình và Kiểm định Biến công cụ (IV-2SLS)</div>
+          <table>
+            <thead>
+              <tr><th>Loại kiểm định</th><th>Thống kê</th><th class="num">Giá trị</th><th class="num">Kết quả / P-value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Đa cộng tuyến (Mean VIF)</td><td>VIF trung bình</td><td class="num">4.14</td><td class="num">Đạt (&lt; 10)</td></tr>
+              <tr><td>Phương sai sai số thay đổi</td><td>Pagan-Hall $\chi^2(8)$</td><td class="num">2982.26</td><td class="num">p = 0.000</td></tr>
+              <tr><td>Tương quan nội cụm (Cấp tỉnh)</td><td>Hệ số ICC</td><td class="num">0.0706</td><td class="num">7.06%</td></tr>
+              <tr><td>Underidentification test</td><td>Kleibergen–Paap rk LM $\chi^2$</td><td class="num">7.657</td><td class="num">p = 0.0057</td></tr>
+              <tr><td>Weak identification test</td><td>Kleibergen–Paap rk Wald $F$</td><td class="num">2.77</td><td class="num">Weak IV</td></tr>
+              <tr><td>Weak-IV robust inference</td><td>Anderson–Rubin Wald test</td><td class="num">F(4, 62) = 8.40</td><td class="num">p &lt; 0.001</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="app-a2">Phụ lục A.2 – Phân tích dữ liệu mảng TVSEP (2007–2024)</h3>
+        <div class="table-wrapper">
+          <div class="table-caption">Bảng A.2: Thống kê mô tả TVSEP phân tách theo Quốc gia và Trạng thái BHYT ($N = 31.779$)</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Biến số</th>
+                <th class="num">VN (Không BHYT)<br>Mean (SD)</th>
+                <th class="num">VN (Có BHYT)<br>Mean (SD)</th>
+                <th class="num">Thái Lan (Không BHYT)<br>Mean (SD)</th>
+                <th class="num">Thái Lan (Có BHYT)<br>Mean (SD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Log(OOP PPP USD Real)</td><td class="num">6.215 (2.211)</td><td class="num">3.984 (2.720)</td><td class="num">6.266 (2.443)</td><td class="num">3.410 (2.895)</td></tr>
+              <tr><td>Quy mô hộ gia đình</td><td class="num">4.988 (2.031)</td><td class="num">5.271 (2.031)</td><td class="num">5.198 (2.209)</td><td class="num">5.759 (2.106)</td></tr>
+              <tr><td>Tuổi chủ hộ</td><td class="num">48.072 (15.181)</td><td class="num">55.755 (12.565)</td><td class="num">51.804 (14.681)</td><td class="num">61.553 (13.556)</td></tr>
+              <tr><td>Cú sốc sức khỏe (1=Có)</td><td class="num">0.089 (0.285)</td><td class="num">0.114 (0.318)</td><td class="num">0.063 (0.242)</td><td class="num">0.059 (0.236)</td></tr>
+              <tr><td><strong>Số quan sát ($N$)</strong></td><td class="num">14.052</td><td class="num">1.769</td><td class="num">13.829</td><td class="num">2.129</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrapper">
+          <div class="table-caption">Bảng B.2 &amp; C.2: Chi tiết TWFE, SQREG ($Q_{90}$) và Động học thời gian (Event-Study TVSEP)</div>
+          <table>
+            <thead>
+              <tr><th>Mô hình / Làn sóng khảo sát</th><th class="num">Hệ số ước lượng</th><th class="num">Sai số chuẩn</th><th class="num">P-value</th></tr>
+            </thead>
+            <tbody>
+              <tr class="table-group"><td colspan="4">Panel A: Hồi quy TWFE Mechanism ($N = 23.754$, $R^2 = 0.836$)</td></tr>
+              <tr><td>BHYT × Thái Lan (TWFE Mean)</td><td class="num"><strong>0.546***</strong></td><td class="num">(0.085)</td><td class="num">0.000</td></tr>
+              <tr><td>BHYT × Thái Lan (SQREG $Q_{90}$, $N = 29.473$)</td><td class="num"><strong>-0.452***</strong></td><td class="num">(0.055)</td><td class="num">0.000</td></tr>
+              <tr class="table-group"><td colspan="4">Panel B: Tác động động học của BHYT Thái Lan (Base year: Wave 2007)</td></tr>
+              <tr><td>Wave 2008</td><td class="num"><strong>1.571***</strong></td><td class="num">(0.282)</td><td class="num">0.000</td></tr>
+              <tr><td>Wave 2010</td><td class="num"><strong>1.043***</strong></td><td class="num">(0.262)</td><td class="num">0.000</td></tr>
+              <tr><td>Wave 2011</td><td class="num"><strong>0.658**</strong></td><td class="num">(0.309)</td><td class="num">0.034</td></tr>
+              <tr><td>Wave 2013</td><td class="num"><strong>0.885***</strong></td><td class="num">(0.300)</td><td class="num">0.003</td></tr>
+              <tr><td>Wave 2016</td><td class="num"><strong>0.913***</strong></td><td class="num">(0.314)</td><td class="num">0.004</td></tr>
+              <tr><td>Wave 2017</td><td class="num"><strong>0.907***</strong></td><td class="num">(0.301)</td><td class="num">0.003</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- References -->
+      <section id="references">
+        <h2>Tài liệu tham khảo</h2>
+        <ol class="ref-list">
+          <li>Arrow, K. J. (1963). Uncertainty and the welfare economics of medical care. <em>American Economic Review</em>, 53(5), 941–973.</li>
+          <li>Bitler, M. P., Gelbach, J. B., &amp; Hoynes, H. W. (2006). What mean impacts miss: Distributional effects of welfare reform experiments. <em>American Economic Review</em>, 96(4), 988–1012.</li>
+          <li>Feldstein, P. J. (2011). <em>Health Care Economics</em> (7th ed.). Cengage Learning.</li>
+          <li>Folland, S., Goodman, A. C., &amp; Stano, M. (2024). <em>The Economics of Health and Health Care</em> (9th ed.). Routledge.</li>
+          <li>Giang, L. T., Pham, T. H. T., &amp; Nguyen, N. T. (2022). Financial shock and health insurance among older persons in Vietnam. <em>Journal of Aging &amp; Social Policy</em>.</li>
+          <li>Grossman, M. (1972). On the concept of health capital and the demand for health. <em>Journal of Political Economy</em>, 80(2), 223–255.</li>
+          <li>GSO (2024). <em>Khảo sát mức sống dân cư Việt Nam (VHLSS 2024)</em>. Tổng cục Thống kê Việt Nam, Hà Nội.</li>
+          <li>Hurley, J. (2000). An overview of the normative economics of the health sector. In A. J. Culyer &amp; J. P. Newhouse (Eds.), <em>Handbook of Health Economics</em> (Vol. 1, pp. 55–118). Elsevier.</li>
+          <li>Jowett, M., Contoyannis, P., &amp; Vinh, N. D. (2003). The impact of public voluntary health insurance on private health expenditures in Vietnam. <em>Social Science &amp; Medicine</em>, 56(2), 333–342.</li>
+          <li>Koenker, R., &amp; Bassett Jr, G. (1978). Regression quantiles. <em>Econometrica</em>, 46(1), 33–50.</li>
+          <li>Lee, H.-Y., Oh, J., Hoang, V. M., Moon, J. R., &amp; Subramanian, S. V. (2019). Use of high-level health facilities and catastrophic expenditure in Vietnam: Can health insurance moderate this relationship? <em>International Journal of Environmental Research and Public Health</em>, 16(12).</li>
+          <li>Limwattananon, S., Neelsen, S., O'Donnell, O., Prakongsai, P., Tangcharoensathien, V., Van Doorslaer, E., &amp; Vongmongkol, V. (2015). Universal coverage with supply-side reform: The impact on medical expenditure risk and utilization in Thailand. <em>Journal of Public Economics</em>, 121, 79–94.</li>
+          <li>Manski, C. F. (1993). Identification of endogenous social effects: The reflection problem. <em>Review of Economic Studies</em>, 60(3), 531–542.</li>
+          <li>Mills, A. (2014). Health care systems in low- and middle-income countries. <em>New England Journal of Medicine</em>, 370(6), 552–557.</li>
+          <li>Nguyen, T. D., Wilson, A., &amp; Nguyen, T. H. (2023). Distributional impact of social health insurance on healthcare utilization and out-of-pocket expenditure in Vietnam. <em>BMC Health Services Research</em>, 23.</li>
+          <li>Pongpirul, K., Starfield, B., Srivanichakorn, S., &amp; Pannarunothai, S. (2009). Policy characteristics facilitating primary health care in Thailand: A pilot study in transitional country. <em>International Journal for Equity in Health</em>, 8(1), 8.</li>
+          <li>Pongpirul, K., &amp; Robinson, C. (2011). Hospital manipulations in the Thai Universal Coverage Scheme. <em>Social Science &amp; Medicine</em>.</li>
+          <li>Rosenbaum, P. R., &amp; Rubin, D. B. (1983). The central role of the propensity score in observational studies for causal effects. <em>Biometrika</em>, 70(1), 41–55.</li>
+          <li>Sarkodie, A. O. (2022). Time cost and healthcare utilization in developing economies. <em>Health Economics Review</em>.</li>
+          <li>Tangcharoensathien, V., Patcharanarumol, W., Ir, P., et al. (2011). Health-financing reforms in southeast Asia: Challenges in achieving universal coverage. <em>The Lancet</em>, 377(9768), 863–873.</li>
+          <li>Thuong, N. T. T., Huy, T. Q., Tai, D. A., &amp; Kien, T. N. (2020). Impact of health insurance on health care utilisation and out-of-pocket health expenditure in Vietnam. <em>BioMed Research International</em>, 2020, 9065287.</li>
+          <li>TVSEP (2007–2024). <em>Thailand Vietnam Socio Economic Panel</em>. Leibniz University Hannover.</li>
+          <li>Wagstaff, A. (2007). Health insurance for the poor: Initial impacts of Vietnam's health care fund for the poor. <em>World Bank Policy Research Working Paper</em>, No. 4134.</li>
+          <li>WHO (2023). <em>Tracking Universal Health Coverage: 2023 Global Monitoring Report</em>. World Health Organization.</li>
+          <li>World Bank (2025). <em>World Development Indicators (WDI)</em>. The World Bank Group.</li>
+        </ol>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="this.style.display='none'">
+    <img id="lightbox-img" src="" alt="Phóng to biểu đồ">
+  </div>
+
+  <script>
+    // Click any figure to zoom
+    document.querySelectorAll('figure img').forEach(img => {
+      img.addEventListener('click', () => {
+        document.getElementById('lightbox-img').src = img.src;
+        document.getElementById('lightbox').style.display = 'flex';
+      });
+    });
+
+    // Highlight active section in sidebar
+    const sections = document.querySelectorAll('section[id], h3[id]');
+    const navLinks = document.querySelectorAll('.toc-list a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 130) current = sec.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
