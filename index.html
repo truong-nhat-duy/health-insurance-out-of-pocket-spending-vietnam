@@ -1,0 +1,7 @@
+Set-Location "D:\GitHub_Workspace\health-insurance-out-of-pocket-spending-vietnam"
+$Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+[System.IO.File]::WriteAllText("$PWD\index.html", (Get-Clipboard -Raw), $Utf8NoBom)
+Start-Process "$PWD\index.html"
+git add index.html
+git commit -m "Publish full research paper as interactive HTML website"
+git push origin main
