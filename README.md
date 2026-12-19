@@ -1,29 +1,29 @@
 # Health Insurance and Out-of-Pocket Health Spending in Vietnam
 
 > **Status: Working project, not peer reviewed.**  
-> **Research Paper:** [Download / View Full Manuscript (PDF)](./paper/Truong_Nhat_Duy_Health_Insurance_OOP_2026.pdf) *(update filename if needed to match your uploaded PDF in `paper/`)*  
-> Results are preliminary and subject to revision. Full mathematical derivations, regression tables, and diagnostic checks are documented in the manuscript and LaTeX sources inside this repository.
+> **Manuscript Source:** [View Full LaTeX Manuscript (`latex_manuscript/main.tex`)](./latex_manuscript/main.tex)  
+> Results are preliminary and subject to revision. Full mathematical derivations, regression tables, and diagnostic checks are documented in the LaTeX sources inside this repository.
 
 ## Overview
 
-This repository contains the research paper, Stata replication scripts, execution logs, and LaTeX manuscript sources for an individual research project in **Health Economics** at the **University of Economics Ho Chi Minh City (UEH)** examining the causal and distributional impacts of Social Health Insurance (SHI) on household out-of-pocket (OOP) health expenditures in Vietnam.
+This repository contains the Stata replication scripts, execution logs, and LaTeX manuscript sources for an individual research project in **Health Economics** at the **University of Economics Ho Chi Minh City (UEH)** examining the causal and distributional impacts of Social Health Insurance (SHI) on household out-of-pocket (OOP) health expenditures in Vietnam.
 
 Despite achieving near-universal SHI coverage exceeding 92%–97% of households, Vietnam continues to experience persistently high OOP health expenditures (~41.3% of total health expenditure, well above the WHO 30%–35% benchmark) and high rates of catastrophic health spending, particularly in rural areas. This study investigates the **"Coverage–Protection Paradox"** through three empirical pillars:
 
 1. **Decomposing the Dual Effect of Health Insurance (VHLSS 2024):** Using nationally representative cross-sectional data ($N = 46,995$ households across 63 provinces), household OOP spending is decomposed into **inpatient** (catastrophic shocks) and **outpatient** (routine utilization / ex-post moral hazard / supplier-induced demand) expenditures while addressing endogenous insurance selection via a commune-level leave-one-out instrumental variable (**IV-2SLS**).
 2. **Quantifying Distributional & Bypassing Penalties (SQREG):** Applying Simultaneous Quantile Regression across the expenditure distribution ($\tau \in \{0.25, 0.50, 0.75, 0.90\}$) to measure how bypassing primary care (*vượt tuyến*) amplifies financial risk at the catastrophic upper tail ($Q_{90}$).
-3. **Identifying Institutional Root Causes — Vietnam vs. Thailand (TVSEP 2007–2024):** Leveraging 9 waves of longitudinal panel data across rural Vietnam and rural Thailand, the study contrasts Vietnam's open-ended **Fee-for-Service (FFS)** reimbursement model against Thailand's Universal Coverage Scheme (**UCS**) built on **Capitation** and primary care **gatekeeping** via Two-Way Fixed Effects (**TWFE**), tail quantile regression ($Q_{90}$), and dynamic event-study specifications.
+3. **Identifying Institutional Root Causes — Vietnam vs. Thailand (TVSEP 2007–2024):** Leveraging longitudinal panel data across rural Vietnam and rural Thailand, the study contrasts Vietnam's open-ended **Fee-for-Service (FFS)** reimbursement model against Thailand's Universal Coverage Scheme (**UCS**) built on **Capitation** and primary care **gatekeeping** via Two-Way Fixed Effects (**TWFE**), tail quantile regression ($Q_{90}$), and dynamic event-study specifications.
 
 - **Author:** Trương Nhật Duy (Truong Nhat Duy), School of Economics, Law and Government (CELG), University of Economics Ho Chi Minh City (UEH).
 - **Period:** Dec 2025 – Mar 2026 (Health Economics, UEH; dates taken from file timestamps).
-- **Repository & Paper Link:** [`github.com/truong-nhat-duy/health-insurance-out-of-pocket-spending-vietnam`](https://github.com/truong-nhat-duy/health-insurance-out-of-pocket-spending-vietnam)
+- **Repository Link:** `https://github.com/truong-nhat-duy/health-insurance-out-of-pocket-spending-vietnam`
 
 ---
 
 ## Summary of Empirical Findings
 
 ### Key Research Takeaways
-1. **Insurance Expands Routine Healthcare Utilization Rather Than Reducing Mean OOP:** Contrary to the naive expectation that insurance mechanically lowers average out-of-pocket spending, causal estimates show that SHI increases conditional mean OOP expenditure (`ATE = +0.513***` in PSM; `HI = +1.256***` in weighted IV-2SLS). Decomposing expenditures reveals that this positive effect is driven primarily by **outpatient care** (`+0.292*`), reflecting unlocked pent-up healthcare demand (ex-post moral hazard) and supplier-induced demand (SID) under Vietnam's Fee-for-Service payment structure.
+1. **Insurance Expands Routine Healthcare Utilization Rather Than Reducing Mean OOP:** Causal estimates show that SHI increases conditional mean OOP expenditure (`ATE = +0.513***` in PSM; `HI = +1.256***` in weighted IV-2SLS). Decomposing expenditures reveals that this positive effect is driven primarily by **outpatient care** (`+0.292*`), reflecting unlocked pent-up healthcare demand (ex-post moral hazard) and supplier-induced demand (SID) under Vietnam's Fee-for-Service payment structure.
 2. **Referral Co-Payment Rules Act as a Deterrent Against Rural Bypassing:** For rural households, holding health insurance significantly offsets total OOP spending (`HI × Rural = -0.967***`) and sharply penalizes unnecessary bypassing for mild outpatient conditions (`HI × Rural × Bypassed = -2.971*`). Differential co-payment schedules under referral regulations effectively discourage rural patients from bypassing primary care for routine visits.
 3. **Bypassing Primary Care Triggers Severe Catastrophic Tail Risk ($Q_{90}$):** Quantile regressions across the expenditure distribution demonstrate stark heterogeneity. At the 90th percentile ($Q_{90}$), bypassing primary care to seek treatment at higher-level hospitals escalates OOP costs dramatically (`Bypassed = +2.039***`). While SHI functions as a partial financial shock absorber at the upper tail (`HI × Bypassed = -0.605***`), insured households who bypass primary care remain exposed to substantial residual catastrophic expenditure.
 4. **Provider Payment & Gatekeeping Institutions Explain the Vietnam–Thailand Divergence:** Cross-country longitudinal comparisons (2007–2024) show that Thailand's UCS (capitation-based financing paired with mandatory primary care gatekeeping) increases primary care utilization at the conditional mean (`HI × Thailand = +0.554***`) while suppressing catastrophic upper-tail OOP spending at $Q_{90}$ (`HI × Thailand = -0.690***`) far more effectively than Vietnam's open-ended FFS model, particularly following Vietnam's 2016 referral liberalization (*thông tuyến*).
@@ -51,7 +51,7 @@ Despite achieving near-universal SHI coverage exceeding 92%–97% of households,
   $$Z_i = \frac{1}{N_c - 1} \sum_{j \neq i}^{N_c} INS_j$$
   $$\ln(OOP_i + 1) = \alpha + \beta_1 \widehat{INS}_i + \beta_2 (\widehat{INS}_i \times RURAL_i) + \beta_3 (\widehat{INS}_i \times RURAL_i \times BYP_i) + \gamma X_i + \delta_p + \epsilon_i$$
   Estimated with household sampling weights (`[pw=wt9]`), province fixed effects ($\delta_p$), and standard errors clustered at the province level (`tinh`).
-- **Simultaneous Quantile Regression (SQREG):** Estimates heterogeneous effects across $\tau \in \{0.25, 0.50, 0.75, 0.90\}$ with 100 bootstrap replications (`seed = 12345`).
+- **Simultaneous Quantile Regression (SQREG):** Estimates heterogeneous effects across $\tau \in \{0.25, 0.50, 0.75, 0.90\}$ with bootstrap replications.
 - **Propensity Score Matching (PSM):** Nearest-neighbor matching ($k = 1$) via Probit propensity scores restricted to the common support (`osample`), controlling for province fixed effects with Abadie-Imbens robust standard errors.
 
 ### 2. Cross-Country Institutional Panel Analysis (TVSEP 2007–2024)
@@ -99,4 +99,3 @@ Despite achieving near-universal SHI coverage exceeding 92%–97% of households,
   ssc install ivhettest, replace
   ssc install reghdfe, replace
   ssc install ftools, replace
-  
